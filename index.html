@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Ăn chơi Phan Thiết</title>
+<meta name="claude:search" content="Lịch ăn uống và đi chơi Phan Thiết, Mũi Né 23–28/12/2026. Chọn từng ngày, đánh dấu chỗ đã ghé, ghi chú, thêm hoặc bỏ địa điểm. Có danh sách đầy đủ quán ăn, cà phê, bãi biển kèm khoảng cách lái xe tới hai chỗ ở. Trip planner, checklist, itinerary.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#062a31);--ink:light-dark(#08323a,#e9f7f6);--mut:light-dark(#4b6a70,#a3c4c6);--line:light-dark(#cfe0e1,#1d4d56);--soft:light-dark(#e3f4f2,#0c3a43);--sea:light-dark(#0a6673,#7fd6d3);--hot:light-dark(#c9175c,#ff8ab3);--btn:#c9175c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:#0a6673;color:#fff;position:relative;overflow:hidden}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header .in{position:relative;padding-block:26px 76px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.08;margin:0 0 8px;font-weight:800}
+header p{margin:0;max-width:34em}
+h2{font-size:26px;line-height:1.2;margin:0 0 6px}h3{font-size:18px;margin:26px 0 4px}
+a{color:var(--sea)}.mut{color:var(--mut);font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:-44px;position:relative}
+#days button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 2px;min-height:72px;cursor:pointer;line-height:1.25;font-size:13px}
+#days b{display:block;font-size:22px}
+#days [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+main{padding-block:26px 50px}
+.stop{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.stop input,.pl input{width:26px;height:26px;margin:9px;accent-color:var(--btn);cursor:pointer}
+.nm{font-weight:600;font-size:17px}.t{color:var(--hot);font-weight:600;margin-right:6px}
+.done .nm{text-decoration:line-through;opacity:.65}
+.x{border:0;background:none;min-width:44px;min-height:44px;cursor:pointer;color:var(--mut);font-size:14px;text-decoration:underline}
+.warn{background:var(--soft);border-radius:12px;padding:12px 14px;margin:14px 0}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;min-height:44px;font-size:16px;max-width:100%}
+textarea{width:100%;min-height:84px;display:block;margin-top:6px}
+.b{background:var(--btn);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:600}
+#all{background:var(--soft)}#all .in{padding-block:36px 50px}
+#all .x{text-align:right}
+.pl{display:grid;grid-template-columns:44px minmax(0,1.3fr) minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:86px minmax(0,1fr);gap:2px 8px;font-size:14px;align-items:center;margin-bottom:6px}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--sea);min-width:3px}.bar.dk i{background:var(--hot)}
+.bar span:last-child{grid-column:2}
+footer{padding-block:26px 50px}
+@media(max-width:640px){.pl{grid-template-columns:44px minmax(0,1fr)}.pl .ds{grid-column:2}}
+@media(max-width:420px){#days{gap:4px}#days button{font-size:13px}#days b{font-size:19px}}
+</style></head><body>
+<header><svg viewBox="0 0 1000 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#084b58"/><stop offset="1" stop-color="#12808a"/></linearGradient></defs>
+<path fill="url(#s)" d="M0 0h1000v260H0z"/><circle cx="800" cy="150" r="62" fill="#ff6f91"/><path fill="#0a6673" d="M0 152h1000v108H0z"/><path fill="#ff6f91" opacity=".55" d="M752 160h96v5h-96zM766 174h68v4h-68zM778 187h44v4h-44z"/>
+<path fill="#0d7a86" d="M0 190q125-16 250 0t250 0 250 0 250 0v70H0z"/>
+<g transform="translate(610 158)"><path fill="#063f49" d="M0 26q46 46 92 0z"/><path fill="#c9175c" d="M0 26q46-12 92 0-46 12-92 0z"/><path d="M58 24L78-14" stroke="#fff" stroke-width="4"/></g>
+<g transform="translate(895 178) scale(.7)"><path fill="#063f49" d="M0 26q46 46 92 0z"/><path fill="#ffd1dd" d="M0 26q46-12 92 0-46 12-92 0z"/></g>
+<path fill="#0a6673" d="M0 226q125-14 250 0t250 0 250 0 250 0v34H0z"/></svg>
+<div class="in"><h1>Ăn chơi Phan Thiết</h1><p>23–28/12/2026. <span id="sum"></span></p></div></header>
+<div class="in"><nav id="days" aria-label="Chọn ngày"></nav>
+<main><h2 id="dt"></h2><div id="dn" class="mut"></div><div id="stops"></div>
+<div class="act"><select id="add" aria-label="Địa điểm muốn thêm"></select><button class="b" id="addb">Thêm vào ngày này</button><button class="x" id="undo" hidden>Hoàn tác</button></div>
+<label for="note"><b>Ghi chú trong ngày</b></label><textarea id="note" placeholder="Chi phí, món ngon, số điện thoại quán…"></textarea>
+<p class="mut" id="sv" role="status"></p></main></div>
+<section id="all"><div class="in"><h2>Tất cả địa điểm</h2><p class="mut">Quãng đường và thời gian lái xe tính theo bản đồ, chưa kể kẹt xe. Dịp lễ nên cộng thêm 10–15 phút.</p>
+<div class="act"><select id="fc" aria-label="Loại"></select><select id="fa" aria-label="Khu"><option value="">Mọi khu</option><option>Mũi Né</option><option>Phan Thiết</option></select><select id="so" aria-label="Sắp xếp"><option value="k">Gần Chon's Dock trước</option><option value="m">Gần Mandala trước</option></select></div>
+<div id="list"></div></div></section>
+<footer class="in mut"><p><b>Chỗ ở:</b> Apec Mandala Cham Bay, Mũi Né (23 tới sáng 25/12) và CHON'S DOCK Homestay, 239 Trần Lê, Tiến Thành (dự kiến từ 25/12). Hai nơi cách nhau 38,1 km, khoảng 41 phút lái xe.</p>
+<p>Vị trí, điểm và giờ mở cửa: Google Maps, xem ngày 23/12/2026. Mô tả và giá: ảnh bạn lưu, chưa kiểm tra lại. Quãng đường: OSRM / OpenStreetMap. Gọi quán trước khi đi vì giờ dịp lễ có thể khác.</p></footer>
+<script>{
+// id:[tên,địa chỉ,loại,khu,km Mandala,phút,km Dock,phút,lat,lng,điểm,mở cửa,mô tả]
+const T='Phan Thiết',M='Mũi Né',S='Ăn sáng',L='Ăn trưa / cơm',H='Hải sản / ăn vặt',C='Cà phê / tráng miệng',B='Biển / check-in';
+const P={
+dinho:['Quán ăn Dì Nhỏ','21 Lê Lai',S,T,35.5,37,2.7,5,10.9277416,108.0953755,'5,0','từ 6:00','T2 và T6 bánh hỏi cháo lòng, T3 hủ tiếu xá xíu, T4 cơm vịt, T5 phở bò, T7 mì quảng / bò kho, CN bánh mì xíu mại'],
+mywu:['Mỹ Wũ Bakery','105 Thủ Khoa Huân',S,T,34.1,36,3.9,6,10.9325802,108.1057103,'4,1','từ 6:30','Bánh bà lai, bánh mì thịt, trà sữa; 16–50k'],
+rieu:['Riêu Seafood Garden','249 Võ Văn Kiệt',S,T,33.1,34,5.7,8,10.9407121,108.1118099,'4,8','từ 6:00','Bánh canh tôm hùm, từ 35k'],
+coxi:['Bánh canh chả cá Cô Xí (Mũi Né)','309 Huỳnh Thúc Kháng',S,M,12.6,16,26.9,28,10.9380881,108.2853787,'3,9','từ 5:00','Quán quen của người địa phương'],
+coxipt:['Bánh canh chả cá Cô Xí (Phan Thiết)','212 Võ Thị Sáu',S,T,34.7,37,3.8,6,0,0,'','','Không tìm thấy chi nhánh này trên Google Maps. Khoảng cách ước theo số 202 cùng đường. Nên hỏi trước'],
+comnha:['Cơm Nhà View Biển','64/4 Lê Lợi',L,T,35.6,39,4.5,7,10.9195706,108.1096662,'4,7','10:30–17:00','Cơm gia đình, ngồi nhìn ra biển'],
+dilam:['Cháo cá bắp chuối Dì Lắm','68 Tôn Đức Thắng',L,T,34.4,36,4.0,6,10.9248378,108.1094723,'4,9','từ 5:30','Cháo lá dứa ăn kèm cá. Hết sớm, nên đi trước 16:00'],
+niêu:['Một Cái Niêu','173 Nguyễn Đình Chiểu',L,M,21.8,24,18.3,20,10.9540049,108.2200832,'4,5','10:30–18:00','Cơm niêu sát biển, phần nhỏ 75–95k cho 2–3 người'],
+catrich:['Chả cuốn cá trích','147 Lê Hồng Phong',L,T,34.0,35,4.4,6,10.9352625,108.1028551,'4,5','từ 10:00','Cuốn rau sống, chấm nước béo bùi; 30–50k'],
+vietxua:['Cơm Niêu Việt Xưa','146 Nguyễn Đình Chiểu',L,M,18.6,22,20.0,23,10.9548322,108.2353234,'4,7','từ 10:00','Có ghế cao và thực đơn trẻ em. ĐT 0779 016 016'],
+thienduy:['Cơm Niêu Thiên Duy','R13 Tôn Đức Thắng',L,T,32.9,34,5.5,7,10.9398176,108.1115523,'4,7','từ 9:30','Có ghế cao và thực đơn trẻ em. ĐT 0399 922 245'],
+muoiot:['Muối Ớt Xanh','173 Nguyễn Đình Chiểu',H,M,21.8,24,18.3,20,10.9539592,108.2199609,'4,4','từ 16:00','Hải sản mặt biển, ngắm hoàng hôn'],
+motnang:['Một Nắng Seafood','122 Nguyễn Đình Chiểu',H,M,19.7,23,18.9,21,10.9549781,108.225522,'4,4','từ 8:00','Hải sản ngoài trời, giá mềm'],
+loan:['Răng mực Loan','202 Võ Thị Sáu',H,T,34.7,37,3.8,6,10.9226062,108.1077041,'4,1','từ 14:00','Răng mực giòn, giá hợp lý'],
+bom:['Răng mực Bờm','29 Tôn Đức Thắng',H,T,34.5,36,3.8,6,10.9239738,108.1080597,'4,4','từ 15:00','Ngon nhưng làm hơi lâu'],
+colau:['Bánh tráng mắm ruốc cô Lâu','157 Lê Lợi',H,T,35.0,38,4.6,8,10.9219424,108.1108908,'4,3','từ 14:00','Từ 8k/cái'],
+camxinh:['Bánh tráng nướng Cẩm Xình (cô Liễu)','30 Ngô Quyền',H,T,35.9,37,2.5,4,10.9223363,108.0974459,'3,8','từ 14:30','Bánh tráng mắm ruốc, sandwich bơ sữa. Vỉa hè chật, khó đậu ô tô'],
+cho:['Bánh Mì Chờ','Đường Ngô Sĩ Liên',H,T,35.1,36,2.8,5,10.9270952,108.0977765,'4,5','18:00–2:00','Bánh mì nóng, từ 20k'],
+soho:['SOHO Coffee','180–182 Huỳnh Thúc Kháng',C,M,13.2,16,26.3,27,10.9404633,108.2799612,'4,7','từ 6:30','Sát biển, có phòng máy lạnh, cạnh thuyền thúng làng chài; 49–59k'],
+thanhthoi:['Thảnh Thơi Coffee','57 Nguyễn Khuyến',C,T,32.1,35,6.5,10,10.9303062,108.1253882,'4,7','từ 7:00','Quán gỗ nhìn ra biển, có mì tôm mực. ĐT 0931 186 186'],
+blackbird:['Blackbird Muine','157 Nguyễn Đình Chiểu',C,M,21.7,23,18.1,20,10.9537841,108.2188696,'4,8','từ 16:00','Yên tĩnh. Chỉ mở buổi chiều'],
+mohoang:['Mơhoang','49H Dã Tượng',C,T,31.5,33,7.9,10,10.9321134,108.1300068,'4,4','từ 8:00','Nhẹ nhàng, yên tĩnh'],
+flan:['Kem Flan Mộng Cầm','394 Trần Hưng Đạo',C,T,35.9,37,2.2,4,10.9230583,108.0957296,'3,9','từ 8:30','Quán flan lâu năm ở trung tâm'],
+doiduong:['Bãi biển Đồi Dương','206 Lê Lợi',B,T,34.8,37,4.8,8,10.9242215,108.1150157,'4,3','cả ngày','Bãi công cộng, chiều mát dễ tắm và dạo bộ'],
+sealinks:['Sea Links Beach','1 Nguyễn Đình Chiểu, Phú Hài',B,M,25.6,28,14.4,18,10.9434212,108.1797754,'','','Bãi sạch, sóng êm. Vị trí tính theo khách sạn Sea Links Beach'],
+bairang:['Bãi Rạng','15 Huỳnh Thúc Kháng',B,M,17.3,20,22.8,24,10.9524819,108.2500092,'4,0','','Cát vàng đẹp, thỉnh thoảng có rác'],
+ongdia:['Bãi Đá Ông Địa','Nguyễn Đình Chiểu, Phú Hài',B,M,25.3,29,13.7,17,10.9367259,108.1843512,'4,3','','Chụp ảnh sáng sớm hoặc khoảng 16:30'],
+hoanghon:['Dốc Hoàng Hôn','Phú Hài',B,T,28.7,31,12.4,17,10.9313028,108.1586425,'4,7','cả ngày','Chụp ảnh khoảng 16:30, nắng dịu'],
+hanna:['Hanna Beach','68 Huỳnh Thúc Kháng',B,M,15.7,19,23.8,25,10.9495964,108.2597865,'4,1','từ 7:00','Hoàng hôn, gokart, khu khủng long; vé 180k']};
+const D=[
+['23','T4','Thứ Tư 23/12','Ở Mandala','Trưa ghé ăn trước khi về Mandala. Các quán ở Hàm Tiến cách Mandala 20–25 phút, nên về trước 19:30 cho bé ngủ.',[['11:00','niêu'],['17:15','motnang']]],
+['24','T5','Thứ Năm 24/12','Ở Mandala','Tối Noel dễ đông: gọi đặt bàn Muối Ớt Xanh từ sớm.',[['8:45','coxi'],['9:30','soho'],['11:00','vietxua'],['16:00','hanna'],['17:15','muoiot']]],
+['25','T6','Thứ Sáu 25/12','Mandala → Chon\'s Dock','Trả phòng 8:30, chơi dọc đường về Phan Thiết. Hỏi trước Chon\'s Dock có nhận phòng lúc 12:00 được không, để bé ngủ trưa. Chiều ăn vặt là chính: mang cháo cho bé.',[['9:15','ongdia'],['9:45','sealinks'],['11:00','comnha'],['16:15','doiduong'],['17:15','colau'],['18:00','loan']]],
+['26','T7','Thứ Bảy 26/12','Ở Chon\'s Dock','Bánh Mì Chờ mở 18:00 nên để cuối. Cẩm Xình khó đậu ô tô: một người xuống mua. Mang cháo cho bé.',[['8:45','rieu'],['9:45','mohoang'],['11:00','dilam'],['16:15','camxinh'],['17:00','flan'],['18:00','cho']]],
+['27','CN','Chủ nhật 27/12','Ở Chon\'s Dock','Hôm nay Dì Nhỏ bán bánh mì xíu mại.',[['8:45','dinho'],['9:30','thanhthoi'],['11:00','catrich'],['16:15','hoanghon'],['17:30','thienduy'],['18:30','bom']]],
+['28','T2','Thứ Hai 28/12','Về nhà','Hôm nay Dì Nhỏ bán bánh hỏi cháo lòng.',[['8:30','dinho'],['9:15','mywu']]]];
+const $=i=>document.getElementById(i),K='pt2026',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let st={},db=null,last=null,fails=false;try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const now=new Date();let d=(now.getFullYear()==2026&&now.getMonth()==11)?Math.min(5,Math.max(0,now.getDate()-23)):0;
+const local=()=>{try{localStorage.setItem(K,JSON.stringify(st));return true}catch(e){return false}};
+const q={},say=()=>{$('sv').textContent=fails?'Chưa đồng bộ được, mới lưu trên máy này.':db?'Tự lưu và đồng bộ giữa các máy của bạn.':'Tự lưu trên trình duyệt này.'};
+const push=k=>{if(!db)return;q[k]=(q[k]||Promise.resolve()).then(()=>db.doc('trip/'+k).set({v:st[k]})).then(()=>{fails=false;say()},()=>{fails=true;say()})};
+const put=(k,v)=>{st[k]=v;local();push(k)};
+const map=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p[0].replace(/ \(.*/,'')+', '+p[1]+', '+(p[3]==M?'Mũi Né':'Phan Thiết'));
+const n1=x=>x.toFixed(1).replace('.',',');
+const stops=i=>[...D[i][5].map(([t,p])=>[t,p]),...Object.keys(P).filter(p=>st['a_'+D[i][0]+'_'+pid(p)]).map(p=>['',p])].filter(([t,p])=>t===''||!st['h_'+D[i][0]+'_'+pid(p)]);
+function pid(p){return p=='niêu'?'motcainieu':p}
+const sk=(i,p)=>'s_'+D[i][0]+'_'+pid(p);
+const seen=p=>!!st['p_'+pid(p)]||D.some((_,i)=>st[sk(i,p)]);
+const inDay=p=>D.filter((_,i)=>stops(i).some(s=>s[1]==p)).map(x=>x[0]+'/12');
+function day(){const x=D[d],s=stops(d),am=s.filter(([t])=>t&&parseInt(t)<13),pm=s.filter(([t])=>t&&parseInt(t)>=13),ex=s.filter(([t])=>!t),mand=d<2;
+$('dt').textContent=x[2]+' · '+x[3];$('dn').innerHTML='<div class="warn">'+x[4]+'</div>';
+const row=([t,p])=>{const v=P[p],k=sk(d,p),two=d==2,dist=two?`Mandala ${n1(v[4])} km · Chon's Dock ${n1(v[6])} km`:mand?`Cách Mandala ${n1(v[4])} km, ~${v[5]} phút`:`Cách Chon's Dock ${n1(v[6])} km, ~${v[7]} phút`;
+return `<div class="stop ${st[k]?'done':''}"><input type="checkbox" id="${k}" data-k="${k}" ${st[k]?'checked':''} aria-label="Đã ghé ${v[0]}"><div><label for="${k}" class="nm">${t?`<span class="t">${t}</span>`:''}${v[0]}</label><div>${v[12]}</div><div class="mut">${v[1]}${v[11]?' · Mở '+v[11]:''} · ${dist} · <a href="${map(v)}" target="_blank" rel="noopener">Chỉ đường</a></div></div><button class="x" data-rm="${p}" data-t="${t}" aria-label="Bỏ ${v[0]}">Bỏ</button></div>`};
+$('stops').innerHTML=[['Buổi sáng, 8:30–12:00',am],['Buổi chiều, 16:00–20:00',pm],['Thêm',ex]].filter(g=>g[1].length).map(g=>`<h3>${g[0]}</h3>`+g[1].map(row).join('')).join('')||'<p>Ngày này chưa có điểm nào. Chọn một chỗ bên dưới để thêm.</p>';
+const has=s.map(a=>a[1]);$('add').innerHTML=Object.keys(P).filter(p=>!has.includes(p)).map(p=>`<option value="${p}">${P[p][0]}</option>`).join('');
+if(document.activeElement!=$('note'))$('note').value=st['n_'+x[0]]||'';}
+function days(){let a=0,b=0;$('days').innerHTML=D.map((x,i)=>{const s=stops(i),c=s.filter(z=>st[sk(i,z[1])]).length;a+=c;b+=s.length;return `<button id="d${x[0]}" data-d="${i}" aria-pressed="${i==d}">${x[1]}<b>${x[0]}</b>${c}/${s.length}</button>`}).join('');$('sum').textContent=`Đã ghé ${a}/${b} điểm trong lịch.`}
+function list(){const c=$('fc').value,a=$('fa').value,o=$('so').value=='m'?4:6;
+const bar=(n,k,m,c)=>`<div class="bar ${c}"><span>${n}</span><i style="width:${k/38*100}%"></i><span>${n1(k)} km, ~${m} phút</span></div>`;
+$('list').innerHTML=Object.keys(P).filter(p=>(!c||P[p][2]==c)&&(!a||P[p][3]==a)).sort((x,y)=>P[x][o]-P[y][o]).map(p=>{const v=P[p],w=inDay(p);
+return `<div class="pl ${seen(p)?'done':''}"><input type="checkbox" id="l_${p}" data-p="${p}" ${seen(p)?'checked':''} aria-label="Đã ghé ${v[0]}"><div><label for="l_${p}" class="nm">${v[0]}</label><div>${v[12]}</div><div class="mut">${v[2]} · ${v[1]}, ${v[3]}${v[10]?' · '+v[10]+'★':''}${v[11]?' · Mở '+v[11]:''}<br>${w.length?'Trong lịch: '+w.join(', '):'Chưa xếp lịch'} · <a href="${map(v)}" target="_blank" rel="noopener">Bản đồ</a></div></div><div class="ds">${bar('Mandala',v[4],v[5],'')}${bar("Chon's Dock",v[6],v[7],'dk')}</div></div>`}).join('')||'<p>Không có địa điểm nào khớp bộ lọc.</p>'}
+function draw(){const f=document.activeElement?.id;days();day();list();if(f&&document.activeElement?.id!=f)$(f)?.focus({preventScroll:true})}
+$('fc').innerHTML='<option value="">Mọi loại</option>'+[S,L,H,C,B].map(x=>`<option>${x}</option>`).join('');
+for(const i of['fc','fa','so'])$(i).onchange=list;
+$('days').onclick=e=>{const b=e.target.closest('[data-d]');if(b){flush();$('note').blur();d=+b.dataset.d;last=null;$('undo').hidden=true;draw()}};
+$('stops').onchange=e=>{if(e.target.dataset.k){put(e.target.dataset.k,e.target.checked);draw()}};
+$('stops').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;const p=b.dataset.rm,k=(b.dataset.t?'h_':'a_')+D[d][0]+'_'+pid(p);last=[k,!b.dataset.t];put(k,!!b.dataset.t);$('undo').hidden=false;draw()};
+$('undo').onclick=()=>{if(last)put(...last);last=null;$('undo').hidden=true;draw()};
+$('addb').onclick=()=>{const p=$('add').value;if(!p)return;const id=D[d][0]+'_'+pid(p);if(st['h_'+id])put('h_'+id,false);else put('a_'+id,true);draw()};
+$('list').onchange=e=>{const p=e.target.dataset.p;if(!p)return;if(e.target.checked)put('p_'+pid(p),true);else{put('p_'+pid(p),false);D.forEach((_,i)=>st[sk(i,p)]&&put(sk(i,p),false))}draw()};
+let tm=0,nk='';const flush=()=>{if(nk){clearTimeout(tm);push(nk);nk=''}};
+$('note').oninput=e=>{nk='n_'+D[d][0];st[nk]=e.target.value;local();clearTimeout(tm);tm=setTimeout(flush,700)};$('note').onblur=flush;
+draw();say();
+(async()=>{try{const x=await window.claude?.use?.('db');if(!x)return;let first=true;
+x.collection('trip').onSnapshot(s=>{const got={};s.docs.forEach(z=>got[z.id]=z.data().v);
+for(const k in got)if(k!=nk)st[k]=got[k];
+if(first&&!s.metadata?.fromCache){first=false;db=x;for(const k in st)if(!(k in got))push(k);say()}
+local();draw()},()=>{fails=true;say()})}catch(e){}})();
+}</script></body></html>
