@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>Ăn chơi Phan Thiết</title>
-<meta name="claude:search" content="Lịch ăn uống và đi chơi Phan Thiết, Mũi Né 23–28/12/2026. Chọn từng ngày, đánh dấu chỗ đã ghé, ghi chú, thêm hoặc bỏ địa điểm. Có danh sách đầy đủ quán ăn, cà phê, bãi biển kèm khoảng cách lái xe tới hai chỗ ở. Trip planner, checklist, itinerary.">
+<meta name="claude:search" content="Lịch ăn uống và đi chơi Phan Thiết, Mũi Né 23–28/12/2026. Chọn từng ngày, đánh dấu chỗ đã ghé, ghi chú, thêm hoặc bỏ địa điểm. Có danh sách đầy đủ quán ăn, cà phê, bãi biển kèm khoảng cách lái xe tới hai chỗ ở. Có hai phiên bản, lịch gốc và lịch Noel, và phần so sánh khác biệt. Trip planner, checklist, itinerary.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
@@ -24,6 +24,8 @@ button,select,input,textarea{font:inherit;color:inherit}
 #days button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 2px;min-height:72px;cursor:pointer;line-height:1.25;font-size:13px}
 #days b{display:block;font-size:22px}
 #days [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+#ver{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}#ver button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600}#ver [aria-pressed=true]{background:#0a6673;border-color:#0a6673;color:#fff}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;border-bottom:1px solid var(--line);padding-bottom:14px}.cmp h3{grid-column:1/-1;margin-top:18px}.cmp ul{list-style:none;margin:4px 0 0;padding:0}.cmp li{padding:6px 8px;border-radius:8px;margin-bottom:4px}.cmp .chg{background:var(--soft);font-weight:600}.cmp small{display:block;font-size:13px;font-weight:600;color:var(--hot)}
 main{padding-block:26px 50px}
 .stop{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
 .stop input,.pl input{width:26px;height:26px;margin:9px;accent-color:var(--btn);cursor:pointer}
@@ -54,6 +56,8 @@ footer{padding-block:26px 50px}
 <path fill="#0a6673" d="M0 226q125-14 250 0t250 0 250 0 250 0v34H0z"/></svg>
 <div class="in"><h1>Ăn chơi Phan Thiết</h1><p>23–28/12/2026. <span id="sum"></span></p></div></header>
 <div class="in"><nav id="days" aria-label="Chọn ngày"></nav>
+<div id="ver" role="group" aria-label="Phiên bản lịch"><button data-v="goc">Lịch gốc</button><button data-v="noel">Lịch Noel</button><button data-v="so-sanh">So sánh</button></div>
+<section id="cmp" hidden></section>
 <main><h2 id="dt"></h2><div id="dn" class="mut"></div><div id="stops"></div>
 <div class="act"><select id="add" aria-label="Địa điểm muốn thêm"></select><button class="b" id="addb">Thêm vào ngày này</button><button class="x" id="undo" hidden>Hoàn tác</button></div>
 <label for="note"><b>Ghi chú trong ngày</b></label><textarea id="note" placeholder="Chi phí, món ngon, số điện thoại quán…"></textarea>
@@ -62,10 +66,10 @@ footer{padding-block:26px 50px}
 <div class="act"><select id="fc" aria-label="Loại"></select><select id="fa" aria-label="Khu"><option value="">Mọi khu</option><option>Mũi Né</option><option>Phan Thiết</option></select><select id="so" aria-label="Sắp xếp"><option value="k">Gần Chon's Dock trước</option><option value="m">Gần Mandala trước</option></select></div>
 <div id="list"></div></div></section>
 <footer class="in mut"><p><b>Chỗ ở:</b> Apec Mandala Cham Bay, Mũi Né (23 tới sáng 25/12) và CHON'S DOCK Homestay, 239 Trần Lê, Tiến Thành (dự kiến từ 25/12). Hai nơi cách nhau 38,1 km, khoảng 41 phút lái xe.</p>
-<p>Vị trí, điểm và giờ mở cửa: Google Maps, xem ngày 23/12/2026. Mô tả và giá: ảnh bạn lưu, chưa kiểm tra lại. Quãng đường: OSRM / OpenStreetMap. Gọi quán trước khi đi vì giờ dịp lễ có thể khác.</p></footer>
+<p>Vị trí, điểm và giờ mở cửa: Google Maps, xem ngày 23/12/2026. Mô tả và giá: ảnh bạn lưu, chưa kiểm tra lại. Quãng đường: OSRM / OpenStreetMap. Gợi ý xóm đạo: báo Lâm Đồng, tháng 12/2025. Gọi quán trước khi đi vì giờ dịp lễ có thể khác.</p></footer>
 <script>{
 // id:[tên,địa chỉ,loại,khu,km Mandala,phút,km Dock,phút,lat,lng,điểm,mở cửa,mô tả]
-const T='Phan Thiết',M='Mũi Né',S='Ăn sáng',L='Ăn trưa / cơm',H='Hải sản / ăn vặt',C='Cà phê / tráng miệng',B='Biển / check-in';
+const T='Phan Thiết',M='Mũi Né',S='Ăn sáng',L='Ăn trưa / cơm',H='Hải sản / ăn vặt',C='Cà phê / tráng miệng',B='Biển / check-in',N='Nhà thờ / Noel';
 const P={
 dinho:['Quán ăn Dì Nhỏ','21 Lê Lai',S,T,35.5,37,2.7,5,10.9277416,108.0953755,'5,0','từ 6:00','T2 và T6 bánh hỏi cháo lòng, T3 hủ tiếu xá xíu, T4 cơm vịt, T5 phở bò, T7 mì quảng / bò kho, CN bánh mì xíu mại'],
 mywu:['Mỹ Wũ Bakery','105 Thủ Khoa Huân',S,T,34.1,36,3.9,6,10.9325802,108.1057103,'4,1','từ 6:30','Bánh bà lai, bánh mì thịt, trà sữa; 16–50k'],
@@ -95,14 +99,24 @@ sealinks:['Sea Links Beach','1 Nguyễn Đình Chiểu, Phú Hài',B,M,25.6,28,1
 bairang:['Bãi Rạng','15 Huỳnh Thúc Kháng',B,M,17.3,20,22.8,24,10.9524819,108.2500092,'4,0','','Cát vàng đẹp, thỉnh thoảng có rác'],
 ongdia:['Bãi Đá Ông Địa','Nguyễn Đình Chiểu, Phú Hài',B,M,25.3,29,13.7,17,10.9367259,108.1843512,'4,3','','Chụp ảnh sáng sớm hoặc khoảng 16:30'],
 hoanghon:['Dốc Hoàng Hôn','Phú Hài',B,T,28.7,31,12.4,17,10.9313028,108.1586425,'4,7','cả ngày','Chụp ảnh khoảng 16:30, nắng dịu'],
-hanna:['Hanna Beach','68 Huỳnh Thúc Kháng',B,M,15.7,19,23.8,25,10.9495964,108.2597865,'4,1','từ 7:00','Hoàng hôn, gokart, khu khủng long; vé 180k']};
-const D=[
+hanna:['Hanna Beach','68 Huỳnh Thúc Kháng',B,M,15.7,19,23.8,25,10.9495964,108.2597865,'4,1','từ 7:00','Hoàng hôn, gokart, khu khủng long; vé 180k'],
+ntmuine:['Nhà thờ Mũi Né','Khu trung tâm Mũi Né',N,M,13.8,18,28.3,30,10.9277612,108.2840167,'4,7','','Tham quan 20–30 phút. Chưa có thông tin trang trí và giờ lễ năm nay'],
+vinhthuy:['Nhà thờ Vinh Thủy','332 Thủ Khoa Huân',N,T,32.4,34,5.3,8,10.9332971,108.1181701,'4,6','','Đông vui dịp Noel 2025 theo báo Lâm Đồng. Chưa có giờ lễ năm nay'],
+thanhhai:['Xóm đạo Thanh Hải','502 Thủ Khoa Huân (nhà thờ)',N,T,31.3,33,6.5,10,10.9338128,108.1285974,'4,8','','Dạo đường và các hẻm trang trí. Noel 2025 trang trí dọc Thủ Khoa Huân; năm nay chưa xác nhận'],
+chanhtoa:['Nhà thờ Chánh tòa Phan Thiết','587 Trần Hưng Đạo',N,T,35.8,37,2.1,4,10.9221273,108.0949361,'4,7','','Gần kem flan Mộng Cầm. Ghé thêm chiều 26 nếu còn sức']};
+const G=[
 ['23','T4','Thứ Tư 23/12','Ở Mandala','Trưa ghé ăn trước khi về Mandala. Các quán ở Hàm Tiến cách Mandala 20–25 phút, nên về trước 19:30 cho bé ngủ.',[['11:00','niêu'],['17:15','motnang']]],
 ['24','T5','Thứ Năm 24/12','Ở Mandala','Tối Noel dễ đông: gọi đặt bàn Muối Ớt Xanh từ sớm.',[['8:45','coxi'],['9:30','soho'],['11:00','vietxua'],['16:00','hanna'],['17:15','muoiot']]],
 ['25','T6','Thứ Sáu 25/12','Mandala → Chon\'s Dock','Trả phòng 8:30, chơi dọc đường về Phan Thiết. Hỏi trước Chon\'s Dock có nhận phòng lúc 12:00 được không, để bé ngủ trưa. Chiều ăn vặt là chính: mang cháo cho bé.',[['9:15','ongdia'],['9:45','sealinks'],['11:00','comnha'],['16:15','doiduong'],['17:15','colau'],['18:00','loan']]],
 ['26','T7','Thứ Bảy 26/12','Ở Chon\'s Dock','Bánh Mì Chờ mở 18:00 nên để cuối. Cẩm Xình khó đậu ô tô: một người xuống mua. Mang cháo cho bé.',[['8:45','rieu'],['9:45','mohoang'],['11:00','dilam'],['16:15','camxinh'],['17:00','flan'],['18:00','cho']]],
 ['27','CN','Chủ nhật 27/12','Ở Chon\'s Dock','Hôm nay Dì Nhỏ bán bánh mì xíu mại.',[['8:45','dinho'],['9:30','thanhthoi'],['11:00','catrich'],['16:15','hoanghon'],['17:30','thienduy'],['18:30','bom']]],
 ['28','T2','Thứ Hai 28/12','Về nhà','Hôm nay Dì Nhỏ bán bánh hỏi cháo lòng.',[['8:30','dinho'],['9:15','mywu']]]];
+const W=G.map(x=>[...x]);
+W[1][4]='Đặt bàn Muối Ớt Xanh từ sớm. Khoảng 19:15 rời nhà thờ, về Mandala ~18 phút rồi mở quà cho bé. Không nên chạy vào Phan Thiết tối nay: 31 km mỗi chiều. Hỏi lễ tân Mandala xem tối có gì cho trẻ em.';W[1][5]=[...G[1][5],['18:45','ntmuine']];
+W[2][4]='Trả phòng 8:30, mặc đồ Noel chụp ảnh ở biển trên đường về. Hỏi trước Chon\'s Dock có nhận phòng lúc 12:00 không. Tối đi xóm đạo: dùng địu thay xe đẩy, tránh giờ lễ và chỗ loa lớn, khoảng 19:10 về.';W[2][5]=[...G[2][5].slice(0,4),['17:00','thienduy'],['18:00','vinhthuy'],['18:25','thanhhai']];
+W[3][4]=G[3][4]+' Nếu còn sức, ghé Nhà thờ Chánh tòa gần kem flan.';
+W[4][4]=G[4][4]+' Chiều ăn vặt là chính: mang cháo cho bé.';W[4][5]=[...G[4][5].slice(0,4),['17:15','colau'],['18:00','loan']];
+let ver='goc',D=G;const pre=x=>ver=='noel'?'n'+x:x;
 const $=i=>document.getElementById(i),K='pt2026',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let st={},db=null,last=null,fails=false;try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 const now=new Date();let d=(now.getFullYear()==2026&&now.getMonth()==11)?Math.min(5,Math.max(0,now.getDate()-23)):0;
@@ -112,7 +126,7 @@ const push=k=>{if(!db)return;q[k]=(q[k]||Promise.resolve()).then(()=>db.doc('tri
 const put=(k,v)=>{st[k]=v;local();push(k)};
 const map=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p[0].replace(/ \(.*/,'')+', '+p[1]+', '+(p[3]==M?'Mũi Né':'Phan Thiết'));
 const n1=x=>x.toFixed(1).replace('.',',');
-const stops=i=>[...D[i][5].map(([t,p])=>[t,p]),...Object.keys(P).filter(p=>st['a_'+D[i][0]+'_'+pid(p)]).map(p=>['',p])].filter(([t,p])=>t===''||!st['h_'+D[i][0]+'_'+pid(p)]);
+const stops=i=>[...D[i][5].map(([t,p])=>[t,p]),...Object.keys(P).filter(p=>st[pre('a_')+D[i][0]+'_'+pid(p)]).map(p=>['',p])].filter(([t,p])=>t===''||!st[pre('h_')+D[i][0]+'_'+pid(p)]);
 function pid(p){return p=='niêu'?'motcainieu':p}
 const sk=(i,p)=>'s_'+D[i][0]+'_'+pid(p);
 const seen=p=>!!st['p_'+pid(p)]||D.some((_,i)=>st[sk(i,p)]);
@@ -128,19 +142,24 @@ function days(){let a=0,b=0;$('days').innerHTML=D.map((x,i)=>{const s=stops(i),c
 function list(){const c=$('fc').value,a=$('fa').value,o=$('so').value=='m'?4:6;
 const bar=(n,k,m,c)=>`<div class="bar ${c}"><span>${n}</span><i style="width:${k/38*100}%"></i><span>${n1(k)} km, ~${m} phút</span></div>`;
 $('list').innerHTML=Object.keys(P).filter(p=>(!c||P[p][2]==c)&&(!a||P[p][3]==a)).sort((x,y)=>P[x][o]-P[y][o]).map(p=>{const v=P[p],w=inDay(p);
-return `<div class="pl ${seen(p)?'done':''}"><input type="checkbox" id="l_${p}" data-p="${p}" ${seen(p)?'checked':''} aria-label="Đã ghé ${v[0]}"><div><label for="l_${p}" class="nm">${v[0]}</label><div>${v[12]}</div><div class="mut">${v[2]} · ${v[1]}, ${v[3]}${v[10]?' · '+v[10]+'★':''}${v[11]?' · Mở '+v[11]:''}<br>${w.length?'Trong lịch: '+w.join(', '):'Chưa xếp lịch'} · <a href="${map(v)}" target="_blank" rel="noopener">Bản đồ</a></div></div><div class="ds">${bar('Mandala',v[4],v[5],'')}${bar("Chon's Dock",v[6],v[7],'dk')}</div></div>`}).join('')||'<p>Không có địa điểm nào khớp bộ lọc.</p>'}
+return `<div class="pl ${seen(p)?'done':''}"><input type="checkbox" id="l_${p}" data-p="${p}" ${seen(p)?'checked':''} aria-label="Đã ghé ${v[0]}"><div><label for="l_${p}" class="nm">${v[0]}</label><div>${v[12]}</div><div class="mut">${v[2]} · ${v[1]}, ${v[3]}${v[10]?' · '+v[10]+'★':''}${v[11]?' · Mở '+v[11]:''}<br>${w.length?'Trong '+(ver=='noel'?'lịch Noel':'lịch gốc')+': '+w.join(', '):'Chưa xếp lịch'} · <a href="${map(v)}" target="_blank" rel="noopener">Bản đồ</a></div></div><div class="ds">${bar('Mandala',v[4],v[5],'')}${bar("Chon's Dock",v[6],v[7],'dk')}</div></div>`}).join('')||'<p>Không có địa điểm nào khớp bộ lọc.</p>'}
+function cmp(){const li=(o,q)=>o.map(([t,p])=>{const m=q.find(z=>z[1]==p),c=!m||m[0]!=t;return `<li class="${c?'chg':''}">${t} ${P[p][0]}${c?'<small>'+(m?'Đổi giờ':q===WW?'Chỉ có ở lịch gốc':'Chỉ có ở lịch Noel')+'</small>':''}</li>`}).join('');let WW,same=[],o='';
+G.forEach((x,i)=>{WW=W[i][5];if(JSON.stringify(x[5])==JSON.stringify(WW)){same.push(x[0]+'/12');return}o+=`<div class="cmp"><h3>${x[2]}</h3><div><b>Lịch gốc</b><ul>${li(x[5],WW)}</ul></div><div><b>Lịch Noel</b><ul>${li(WW,x[5])}</ul></div></div>`});
+$('cmp').innerHTML='<h2 style="margin-top:22px">Hai lịch khác nhau ở đâu</h2><p>Lịch Noel thêm nhà thờ Mũi Né tối 24 và xóm đạo Phan Thiết tối 25. Bánh tráng cô Lâu và răng mực Loan dời sang chiều 27, bỏ răng mực Bờm.</p>'+o+'<p class="mut">Các ngày '+same.join(', ')+' có điểm đến giống nhau. Phần này so hai lịch ban đầu, không tính điểm bạn tự thêm hoặc bỏ.</p>'}
+function setv(v){if(!['goc','noel','so-sanh'].includes(v))v='goc';const c=v=='so-sanh';document.querySelectorAll('#ver button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));document.querySelector('main').hidden=c;$('days').style.visibility=c?'hidden':'';$('cmp').hidden=!c;if(!c){ver=v;D=v=='noel'?W:G}last=null;$('undo').hidden=true;try{localStorage.setItem(K+'v',v)}catch(e){}draw()}
 function draw(){const f=document.activeElement?.id;days();day();list();if(f&&document.activeElement?.id!=f)$(f)?.focus({preventScroll:true})}
-$('fc').innerHTML='<option value="">Mọi loại</option>'+[S,L,H,C,B].map(x=>`<option>${x}</option>`).join('');
+$('fc').innerHTML='<option value="">Mọi loại</option>'+[S,L,H,C,B,N].map(x=>`<option>${x}</option>`).join('');
 for(const i of['fc','fa','so'])$(i).onchange=list;
 $('days').onclick=e=>{const b=e.target.closest('[data-d]');if(b){flush();$('note').blur();d=+b.dataset.d;last=null;$('undo').hidden=true;draw()}};
 $('stops').onchange=e=>{if(e.target.dataset.k){put(e.target.dataset.k,e.target.checked);draw()}};
-$('stops').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;const p=b.dataset.rm,k=(b.dataset.t?'h_':'a_')+D[d][0]+'_'+pid(p);last=[k,!b.dataset.t];put(k,!!b.dataset.t);$('undo').hidden=false;draw()};
+$('stops').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;const p=b.dataset.rm,k=pre(b.dataset.t?'h_':'a_')+D[d][0]+'_'+pid(p);last=[k,!b.dataset.t];put(k,!!b.dataset.t);$('undo').hidden=false;draw()};
 $('undo').onclick=()=>{if(last)put(...last);last=null;$('undo').hidden=true;draw()};
-$('addb').onclick=()=>{const p=$('add').value;if(!p)return;const id=D[d][0]+'_'+pid(p);if(st['h_'+id])put('h_'+id,false);else put('a_'+id,true);draw()};
+$('addb').onclick=()=>{const p=$('add').value;if(!p)return;const id=D[d][0]+'_'+pid(p);if(st[pre('h_')+id])put(pre('h_')+id,false);else put(pre('a_')+id,true);draw()};
 $('list').onchange=e=>{const p=e.target.dataset.p;if(!p)return;if(e.target.checked)put('p_'+pid(p),true);else{put('p_'+pid(p),false);D.forEach((_,i)=>st[sk(i,p)]&&put(sk(i,p),false))}draw()};
 let tm=0,nk='';const flush=()=>{if(nk){clearTimeout(tm);push(nk);nk=''}};
 $('note').oninput=e=>{nk='n_'+D[d][0];st[nk]=e.target.value;local();clearTimeout(tm);tm=setTimeout(flush,700)};$('note').onblur=flush;
-draw();say();
+cmp();$('ver').onclick=e=>{const v=e.target.dataset.v;if(v){flush();if(location.hash.slice(1)==v)setv(v);else location.hash=v}};addEventListener('hashchange',()=>setv(location.hash.slice(1)));
+{let v=location.hash.slice(1);if(!v)try{v=localStorage.getItem(K+'v')}catch(e){}setv(v)}say();
 (async()=>{try{const x=await window.claude?.use?.('db');if(!x)return;let first=true;
 x.collection('trip').onSnapshot(s=>{const got={};s.docs.forEach(z=>got[z.id]=z.data().v);
 for(const k in got)if(k!=nk)st[k]=got[k];
